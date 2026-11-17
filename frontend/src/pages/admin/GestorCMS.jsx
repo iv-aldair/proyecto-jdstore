@@ -700,8 +700,3 @@ export default function GestorCMS() {
     </div>
   )
 }
-        </div >
-      )}
-    </div >
-  )
-}
