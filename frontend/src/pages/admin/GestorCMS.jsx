@@ -123,11 +123,19 @@ export default function GestorCMS() {
     }
   }
 
+  const hostActual = typeof window !== 'undefined' ? window.location.hostname : 'localhost'
+  const urlDrupalActiva = (institucional.drupal_url || `http://${hostActual}:8080`).replace(
+    /localhost|127\.0\.0\.1/,
+    hostActual
+  )
+  const resolverImagenDrupal = (url = '') =>
+    String(url).replace(/http:\/\/(localhost|127\.0\.0\.1):8080/g, `http://${hostActual}:8080`)
+
   const sincronizarConDrupal = async () => {
     setSincronizandoDrupal(true)
     try {
       const { data } = await api.post('/public/cms/drupal-sync', {
-        drupal_url: institucional.drupal_url || institucional.directus_url || 'http://localhost:8080'
+        drupal_url: urlDrupalActiva
       })
       toast.success(data.mensaje || 'Sincronización con Drupal JSON:API completada')
       cargarDatosCMS()
@@ -170,7 +178,7 @@ export default function GestorCMS() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <a
-            href={institucional.drupal_url || 'http://localhost:8080'}
+            href={urlDrupalActiva}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow"
@@ -291,7 +299,7 @@ export default function GestorCMS() {
               <div key={pub.id_publicacion} className="bg-white rounded-2xl border border-slate-200 p-4 flex gap-4 shadow-sm">
                 {pub.imagen_url && (
                   <img
-                    src={pub.imagen_url}
+                    src={resolverImagenDrupal(pub.imagen_url)}
                     alt={pub.titulo}
                     className="w-28 h-28 rounded-xl object-cover flex-shrink-0 bg-slate-100"
                   />

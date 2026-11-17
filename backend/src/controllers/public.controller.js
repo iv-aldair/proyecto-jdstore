@@ -1267,6 +1267,13 @@ exports.sincronizarDrupalCMS = async (req, res, next) => {
     const inst = instRows[0] || {};
     const drupalUrl = req.body?.drupal_url || inst.drupal_url || inst.directus_url || 'http://localhost:8080';
 
+    if (req.body?.drupal_url) {
+      await pool.query('UPDATE cms_institucional SET drupal_url = ?, directus_url = ? WHERE id = 1', [
+        req.body.drupal_url,
+        req.body.drupal_url
+      ]);
+    }
+
     const resultado = await obtenerArticulosDesdeDrupal(drupalUrl);
     let importados = 0;
 
@@ -1291,6 +1298,19 @@ exports.sincronizarDrupalCMS = async (req, res, next) => {
             art.estado || 'publicado'
           ]);
           importados++;
+        } else {
+          await pool.query(`
+            UPDATE cms_publicaciones
+            SET categoria = ?, resumen = ?, contenido = ?, imagen_url = ?, estado = ?
+            WHERE id_publicacion = ?
+          `, [
+            art.categoria || 'Drupal CMS',
+            art.resumen,
+            art.contenido,
+            art.imagen_url,
+            art.estado || 'publicado',
+            existe[0].id_publicacion
+          ]);
         }
       }
     }

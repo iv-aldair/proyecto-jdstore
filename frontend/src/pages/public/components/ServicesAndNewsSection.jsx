@@ -18,6 +18,10 @@ export default function ServicesAndNewsSection({
   const [resultadoServicio, setResultadoServicio] = useState(null)
   const [noticiaModal, setNoticiaModal] = useState(null)
 
+  const hostActual = typeof window !== 'undefined' ? window.location.hostname : 'localhost'
+  const resolverImagenDrupal = (url = '') =>
+    String(url).replace(/http:\/\/(localhost|127\.0\.0\.1):8080/g, `http://${hostActual}:8080`)
+
   const [formContacto, setFormContacto] = useState({
     nombre: '',
     dni_ruc: '',
@@ -181,7 +185,7 @@ export default function ServicesAndNewsSection({
                   {pub.imagen_url && (
                     <div className="h-40 overflow-hidden">
                       <img
-                        src={pub.imagen_url}
+                        src={resolverImagenDrupal(pub.imagen_url)}
                         alt={pub.titulo}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
@@ -355,7 +359,7 @@ export default function ServicesAndNewsSection({
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
             {noticiaModal.imagen_url && (
-              <img src={noticiaModal.imagen_url} alt={noticiaModal.titulo} className="w-full h-52 object-cover" />
+              <img src={resolverImagenDrupal(noticiaModal.imagen_url)} alt={noticiaModal.titulo} className="w-full h-52 object-cover" />
             )}
             <div className="p-6 space-y-3">
               <div className="flex justify-between items-center">
