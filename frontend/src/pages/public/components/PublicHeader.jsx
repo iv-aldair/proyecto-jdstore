@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Menu, Search, User, ShoppingCart, ChevronDown, ChevronRight, X, Flame,
@@ -24,6 +25,7 @@ export default function PublicHeader({
   seleccionarMarca,
   activarSoloOfertas
 }) {
+  const [menuMovilAbierto, setMenuMovilAbierto] = useState(false)
   const totalUnidadesCarrito = carrito.reduce((a, b) => a + b.cantidad, 0)
   const totalSolesCarrito = carrito.reduce((a, b) => a + Number(b.precio) * b.cantidad, 0)
 
@@ -201,8 +203,9 @@ export default function PublicHeader({
 
       {/* Sub-barra de Navegación con Paleta JD Store (Slate-900 + Red-500) */}
       <div className="bg-slate-900 text-slate-200 text-xs font-semibold border-t border-slate-800 w-full">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-4 sm:gap-6 flex-shrink-0">
+        {/* Vista Escritorio (md+) */}
+        <div className="hidden md:flex max-w-7xl mx-auto px-6 lg:px-8 h-11 items-center justify-between gap-4">
+          <div className="flex items-center gap-6 flex-shrink-0">
             <button
               onClick={irAlInicio}
               className="flex items-center gap-2 text-white hover:text-red-400 font-bold whitespace-nowrap transition-colors"
@@ -273,6 +276,129 @@ export default function PublicHeader({
             </a>
           </div>
         </div>
+
+        {/* Vista Móvil (< md): Accesos rápidos + Menú Desplegable (sin scroll horizontal oculto) */}
+        <div className="md:hidden px-3 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center gap-1.5 text-white font-bold px-2.5 py-1.5 rounded-lg bg-slate-800/80 active:scale-95 transition-all"
+            >
+              <span className="w-2 h-2 rounded-full bg-red-500" />
+              <span>Inicio</span>
+            </button>
+
+            <button
+              onClick={() => {
+                activarSoloOfertas()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center gap-1 text-red-400 font-bold px-2.5 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 active:scale-95 transition-all"
+            >
+              <Flame size={13} />
+              <span>Ofertas</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMenuMovilAbierto(!menuMovilAbierto)
+              setMegaMenuAbierto(false)
+              setMenuMarcasAbierto(false)
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all active:scale-95 ${
+              menuMovilAbierto
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
+                : 'bg-slate-800 text-white border border-slate-700'
+            }`}
+          >
+            {menuMovilAbierto ? <X size={14} /> : <Menu size={14} />}
+            <span>{menuMovilAbierto ? 'Cerrar' : 'Menú'}</span>
+            <ChevronDown size={13} className={`transition-transform duration-200 ${menuMovilAbierto ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+
+        {/* Panel Desplegable Móvil (Grilla accesible de 2 columnas) */}
+        {menuMovilAbierto && (
+          <div className="md:hidden bg-slate-950 border-t border-slate-800 px-3 py-3 grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-2 duration-150">
+            <a
+              href="#catalogo"
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors"
+            >
+              <span>Catálogo Completo</span>
+              <ChevronRight size={13} className="text-red-400" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMenuMovilAbierto(false)
+                setMenuMarcasAbierto(!menuMarcasAbierto)
+                setMegaMenuAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors text-left"
+            >
+              <span>Marcas Oficiales</span>
+              <ChevronDown size={13} className="text-red-400" />
+            </button>
+
+            <a
+              href="#servicios"
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors"
+            >
+              <span>Servicio Técnico</span>
+              <ChevronRight size={13} className="text-red-400" />
+            </a>
+
+            <a
+              href="#noticias"
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors"
+            >
+              <span>Novedades</span>
+              <ChevronRight size={13} className="text-red-400" />
+            </a>
+
+            <a
+              href="#nosotros"
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors"
+            >
+              <span>Sobre Nosotros</span>
+              <ChevronRight size={13} className="text-red-400" />
+            </a>
+
+            <a
+              href="#contacto"
+              onClick={() => {
+                irAlInicio()
+                setMenuMovilAbierto(false)
+              }}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-800 transition-colors"
+            >
+              <span>Sucursales</span>
+              <ChevronRight size={13} className="text-red-400" />
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Mega-Menú Desplegable de Categorías (100% Responsivo con scroll en pantallas móviles) */}
