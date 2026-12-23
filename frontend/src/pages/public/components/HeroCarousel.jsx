@@ -86,32 +86,32 @@ export default function HeroCarousel({
       <div className={`bg-gradient-to-r ${slide.bgClass} text-white transition-colors duration-500 relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:24px_24px]" />
 
-        {/* Contenedor Principal con Padding Lateral Amplio para que las flechas NUNCA tapen el texto */}
-        <div className="max-w-7xl mx-auto px-6 sm:px-16 lg:px-20 pt-8 pb-12 md:py-0 md:h-[430px] flex items-center relative z-10">
-          <div className="grid md:grid-cols-12 gap-8 items-center w-full">
-            {/* Izquierda: Información de la Oferta (Altura controlada) */}
-            <div className="md:col-span-6 space-y-3.5">
-              <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider text-red-300 uppercase">
-                <Flame size={14} className="text-red-400 flex-shrink-0" />
+        {/* Contenedor Principal con Padding Responsivo */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-14 lg:px-20 pt-6 pb-8 md:py-0 md:h-[430px] flex items-center relative z-10">
+          <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-center w-full">
+            {/* Izquierda: Información de la Oferta */}
+            <div className="md:col-span-6 space-y-2.5 sm:space-y-3.5 min-w-0">
+              <div className="inline-flex items-center gap-1.5 bg-red-600/20 border border-red-500/30 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wider text-red-300 uppercase max-w-full">
+                <Flame size={13} className="text-red-400 flex-shrink-0" />
                 <span className="truncate">{slide.etiqueta}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white line-clamp-1">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
                 {slide.titulo}
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg font-extrabold text-red-400 tracking-wide line-clamp-1">
+              <p className="text-xs sm:text-base lg:text-lg font-extrabold text-red-400 tracking-wide">
                 {slide.subtitulo}
               </p>
 
               {prod && (
-                <div className="bg-white/10 backdrop-blur-md inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-white/15">
-                  <div>
-                    <p className="text-xs font-bold text-white line-clamp-1">{prod.nombre}</p>
-                    <p className="text-[11px] text-slate-300 flex items-center gap-1.5 mt-0.5">
+                <div className="bg-white/10 backdrop-blur-md flex sm:inline-flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl border border-white/15 max-w-full">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-white truncate">{prod.nombre}</p>
+                    <p className="text-[10px] sm:text-[11px] text-slate-300 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5">
                       <span>CÓDIGO: {prod.codigo_producto}</span>
                       <span>·</span>
-                      <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                      <span className="text-emerald-400 font-semibold flex items-center gap-1 whitespace-nowrap">
                         <CheckCircle2 size={11} /> Stock disponible ({prod.stock_total || 5} und.)
                       </span>
                     </p>
@@ -119,24 +119,24 @@ export default function HeroCarousel({
                 </div>
               )}
 
-              <div className="pt-2 flex items-center gap-3">
+              <div className="pt-1.5 flex items-center gap-3">
                 {prod && (
                   <button
                     onClick={() => abrirProducto(prod)}
-                    className="inline-flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-xl shadow-red-600/30 hover:scale-105 transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-black text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl shadow-xl shadow-red-600/30 hover:scale-105 transition-all"
                   >
                     <span>Ver Oferta y Comprar</span>
-                    <ArrowRight size={17} />
+                    <ArrowRight size={16} />
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Derecha: Marco de Imagen con Tamaño Exacto y Fijo en todos los slides */}
+            {/* Derecha: Marco de Imagen Responsivo */}
             <div className="md:col-span-6 flex items-center justify-center">
               <div
                 onClick={() => prod && abrirProducto(prod)}
-                className="relative w-full max-w-[460px] h-[250px] sm:h-[290px] rounded-3xl overflow-hidden shadow-2xl border-2 border-white/15 bg-slate-900 cursor-pointer group"
+                className="relative w-full max-w-[460px] h-[200px] sm:h-[290px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-white/15 bg-slate-900 cursor-pointer group"
               >
                 <img
                   src={slide.imagen}
@@ -148,16 +148,16 @@ export default function HeroCarousel({
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20 pointer-events-none" />
 
                 {/* Badge de Descuento dentro del marco */}
-                <div className="absolute top-3.5 right-3.5 bg-slate-900/95 backdrop-blur-md text-white px-3.5 py-1.5 rounded-2xl shadow-xl border border-red-500/40">
-                  <span className="block text-[9px] font-bold uppercase text-red-400 leading-none">🔥 AHORRA HOY</span>
-                  <span className="text-base font-black text-white">-S/ {slide.descuentoSoles}.00</span>
+                <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-slate-900/95 backdrop-blur-md text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-2xl shadow-xl border border-red-500/40">
+                  <span className="block text-[8px] sm:text-[9px] font-bold uppercase text-red-400 leading-none">🔥 AHORRA HOY</span>
+                  <span className="text-xs sm:text-base font-black text-white whitespace-nowrap">-S/ {slide.descuentoSoles}.00</span>
                 </div>
 
                 {/* Badge de Precio en Soles dentro del marco */}
-                <div className="absolute bottom-3.5 right-3.5 bg-gradient-to-br from-red-600 to-red-500 text-white px-5 py-2.5 rounded-2xl flex flex-col items-end justify-center shadow-2xl border border-white/25">
-                  <span className="text-[9px] font-bold uppercase tracking-wider opacity-95">PRECIO OFERTA</span>
-                  <span className="text-xl sm:text-2xl font-black leading-none mt-0.5">S/ {precioPen.toFixed(2)}</span>
-                  <span className="text-[10px] line-through opacity-80 mt-0.5">Antes: S/ {precioAntesPen.toFixed(2)}</span>
+                <div className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 bg-gradient-to-br from-red-600 to-red-500 text-white px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl flex flex-col items-end justify-center shadow-2xl border border-white/25">
+                  <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider opacity-95">PRECIO OFERTA</span>
+                  <span className="text-lg sm:text-2xl font-black leading-none mt-0.5 whitespace-nowrap">S/ {precioPen.toFixed(2)}</span>
+                  <span className="text-[9px] sm:text-[10px] line-through opacity-80 mt-0.5 whitespace-nowrap">Antes: S/ {precioAntesPen.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -210,9 +210,9 @@ export default function HeroCarousel({
         </div>
       </div>
 
-      {/* Tarjetas de Categorías Principales debajo del Carrusel (Todas con Imagen de Igual Tamaño) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 relative z-20">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      {/* Carrusel Táctil en Móvil / Grilla en Escritorio para Categorías Principales */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 -mt-5 relative z-20">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 sm:pb-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:gap-4 sm:overflow-visible no-scrollbar">
           {categorias.slice(0, 6).map((cat) => {
             const prodEjemplo = productos.find((p) => p.id_categoria === cat.id_categoria)
             const imgCat = obtenerImagenesProducto(prodEjemplo || { nombre_categoria: cat.nombre_categoria })[0]
@@ -220,16 +220,16 @@ export default function HeroCarousel({
               <button
                 key={cat.id_categoria}
                 onClick={() => seleccionarCategoria(cat.id_categoria)}
-                className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm hover:shadow-xl hover:border-red-300 hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
+                className="min-w-[130px] w-[130px] sm:min-w-0 sm:w-auto snap-start flex-shrink-0 bg-white rounded-2xl border border-slate-200/80 p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-red-300 hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
               >
-                <div className="w-full h-28 overflow-hidden rounded-xl bg-slate-100 relative">
+                <div className="w-full h-20 sm:h-28 overflow-hidden rounded-xl bg-slate-100 relative">
                   <img
                     src={imgCat}
                     alt={cat.nombre_categoria}
                     className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
-                <span className="font-extrabold text-xs text-slate-800 mt-3 group-hover:text-red-600 transition-colors line-clamp-1">
+                <span className="font-extrabold text-[11px] sm:text-xs text-slate-800 mt-2 sm:mt-3 group-hover:text-red-600 transition-colors line-clamp-1 w-full">
                   {cat.nombre_categoria}
                 </span>
               </button>

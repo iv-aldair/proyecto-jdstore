@@ -27,11 +27,26 @@ export default function ChatbotWidget({ institucional }) {
   const [mensajes, setMensajes] = useState([mensajeInicial])
   const chatEndRef = useRef(null)
 
-  useEffect(() => {
-    if (abierto) {
-      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  const toggleChatbot = (nuevoEstado) => {
+    const proximo = typeof nuevoEstado === 'boolean' ? nuevoEstado : !abierto
+    if (proximo) {
+      window.history.pushState({ jd_widget: 'chatbot' }, '')
+      setAbierto(true)
+    } else {
+      setAbierto(false)
     }
-  }, [mensajes, abierto])
+  }
+
+  // Interceptar el botón "Atrás" del celular para minimizar el chatbot en lugar de salir de la web
+  useEffect(() => {
+    const handlePopState = () => {
+      if (abierto) {
+        setAbierto(false)
+      }
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [abierto])
 
   const reiniciarConversacion = () => {
     const nuevaSesion = `jdstore-sess-${Math.random().toString(36).slice(2, 9)}`
@@ -135,10 +150,10 @@ export default function ChatbotWidget({ institucional }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-      {/* Ventana de Chat alineada a la derecha */}
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end">
+      {/* Ventana de Chat alineada a la derecha (100% Responsiva en Móvil y Escritorio) */}
       {abierto && (
-        <div className="mb-3 w-[360px] sm:w-[415px] h-[550px] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-[370px] sm:max-w-[415px] sm:w-[415px] h-[75vh] max-h-[550px] sm:h-[550px] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header del Chatbot con la paleta de JD Store */}
           <div className="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-800">
             <div className="flex items-center gap-3">
@@ -171,7 +186,7 @@ export default function ChatbotWidget({ institucional }) {
                 <RotateCcw size={16} />
               </button>
               <button
-                onClick={() => setAbierto(false)}
+                onClick={() => toggleChatbot(false)}
                 className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
               >
                 <X size={19} />
@@ -269,7 +284,7 @@ export default function ChatbotWidget({ institucional }) {
 
       {/* Botón Flotante Principal en la Esquina Inferior Derecha */}
       <button
-        onClick={() => setAbierto(!abierto)}
+        onClick={() => toggleChatbot()}
         className="group relative flex items-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white pl-3.5 pr-5 py-3 rounded-2xl shadow-2xl hover:-translate-y-0.5 transition-all duration-200 border border-slate-700"
       >
         <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-600 to-red-500 flex items-center justify-center shadow-md shadow-red-600/30">

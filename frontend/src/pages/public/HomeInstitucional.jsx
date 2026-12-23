@@ -89,7 +89,7 @@ export default function HomeInstitucional() {
     return [...new Set([...mismosCat, ...otros])].slice(0, 10)
   }, [datos.productos, productoSeleccionado])
 
-  // Acciones de navegación
+  // Acciones de navegación con soporte para el botón "Atrás" del celular (Mobile-First History)
   const irAlInicio = () => {
     setProductoSeleccionado(null)
     setCategoriaFiltro('todas')
@@ -103,6 +103,7 @@ export default function HomeInstitucional() {
 
   const abrirProducto = (prod) => {
     if (!prod) return
+    window.history.pushState({ jd_view: 'producto', id: prod.id_producto }, '')
     setProductoSeleccionado(prod)
     setMegaMenuAbierto(false)
     setMenuMarcasAbierto(false)
@@ -110,6 +111,7 @@ export default function HomeInstitucional() {
   }
 
   const seleccionarCategoria = (idCat) => {
+    window.history.pushState({ jd_view: 'categoria', id: idCat }, '')
     setProductoSeleccionado(null)
     setCategoriaFiltro(String(idCat))
     setMarcaFiltro('todas')
@@ -120,6 +122,7 @@ export default function HomeInstitucional() {
   }
 
   const seleccionarMarca = (idMarca, idCatOpcional = 'todas') => {
+    window.history.pushState({ jd_view: 'marca', id: idMarca }, '')
     setProductoSeleccionado(null)
     setMarcaFiltro(String(idMarca))
     setCategoriaFiltro(String(idCatOpcional))
@@ -131,6 +134,7 @@ export default function HomeInstitucional() {
   }
 
   const activarSoloOfertas = () => {
+    window.history.pushState({ jd_view: 'ofertas' }, '')
     setProductoSeleccionado(null)
     setSoloOfertas(true)
     setCategoriaFiltro('todas')
@@ -138,6 +142,59 @@ export default function HomeInstitucional() {
       document.getElementById('seccion-ofertas')?.scrollIntoView({ behavior: 'smooth' })
     }, 100)
   }
+
+  const abrirCarrito = (abrir = true) => {
+    if (abrir) {
+      window.history.pushState({ jd_view: 'carrito' }, '')
+      setCarritoAbierto(true)
+    } else {
+      setCarritoAbierto(false)
+    }
+  }
+
+  const abrirMegaMenu = (abrir = true) => {
+    if (abrir) {
+      window.history.pushState({ jd_view: 'menu' }, '')
+      setMegaMenuAbierto(true)
+    } else {
+      setMegaMenuAbierto(false)
+    }
+  }
+
+  // Interceptar el botón "Atrás" del celular (Android / iOS)
+  useEffect(() => {
+    const handlePopState = () => {
+      // 1. Si el carrito está abierto, cerrarlo
+      if (carritoAbierto) {
+        setCarritoAbierto(false)
+        return
+      }
+      // 2. Si el menú desplegable está abierto, cerrarlo
+      if (megaMenuAbierto || menuMarcasAbierto) {
+        setMegaMenuAbierto(false)
+        setMenuMarcasAbierto(false)
+        return
+      }
+      // 3. Si está en el detalle de un producto, regresar al catálogo/pestaña anterior
+      if (productoSeleccionado) {
+        setProductoSeleccionado(null)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+      // 4. Si hay filtros aplicados o búsqueda, regresar a la vista general
+      if (categoriaFiltro !== 'todas' || marcaFiltro !== 'todas' || soloOfertas || busqueda) {
+        setCategoriaFiltro('todas')
+        setMarcaFiltro('todas')
+        setSoloOfertas(false)
+        setBusqueda('')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [carritoAbierto, megaMenuAbierto, menuMarcasAbierto, productoSeleccionado, categoriaFiltro, marcaFiltro, soloOfertas, busqueda])
 
   const agregarAlCarrito = (prod, cant = 1) => {
     setCarrito((prev) => {
@@ -154,7 +211,7 @@ export default function HomeInstitucional() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-red-600 selection:text-white">
       {/* 1. Header con Mega-Menú de Categorías y Paleta JD Store */}
       <PublicHeader
         usuario={usuario}
@@ -165,13 +222,13 @@ export default function HomeInstitucional() {
           if (productoSeleccionado) setProductoSeleccionado(null)
         }}
         megaMenuAbierto={megaMenuAbierto}
-        setMegaMenuAbierto={setMegaMenuAbierto}
+        setMegaMenuAbierto={abrirMegaMenu}
         catActivaMega={catActivaMega}
         setCatActivaMega={setCatActivaMega}
         menuMarcasAbierto={menuMarcasAbierto}
         setMenuMarcasAbierto={setMenuMarcasAbierto}
         carrito={carrito}
-        setCarritoAbierto={setCarritoAbierto}
+        setCarritoAbierto={abrirCarrito}
         irAlInicio={irAlInicio}
         abrirProducto={abrirProducto}
         seleccionarCategoria={seleccionarCategoria}
@@ -227,7 +284,7 @@ export default function HomeInstitucional() {
       {/* 3. Drawer Lateral del Carrito */}
       <CartDrawer
         carritoAbierto={carritoAbierto}
-        setCarritoAbierto={setCarritoAbierto}
+        setCarritoAbierto={abrirCarrito}
         carrito={carrito}
         setCarrito={setCarrito}
         numeroWhatsapp={numeroWhatsapp}

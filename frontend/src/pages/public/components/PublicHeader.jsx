@@ -62,23 +62,23 @@ export default function PublicHeader({
       </div>
 
       {/* Barra Principal del Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 lg:gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3 lg:gap-6">
         {/* Izquierda: Logo JD STORE + Botón Categorías */}
-        <div className="flex items-center gap-3 lg:gap-5 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-5 min-w-0">
           {/* Logo JD STORE (Regresa al Inicio) */}
           <button
             onClick={irAlInicio}
-            className="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none"
+            className="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none min-w-0"
             title="Ir al Inicio de JD Store"
           >
-            <div className="w-11 h-11 bg-gradient-to-br from-red-600 to-red-500 rounded-xl flex items-center justify-center shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform">
-              <span className="text-white font-black text-lg tracking-tighter">JD</span>
+            <div className="w-9 h-9 sm:w-11 sm:h-11 bg-gradient-to-br from-red-600 to-red-500 rounded-xl flex items-center justify-center shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform flex-shrink-0">
+              <span className="text-white font-black text-base sm:text-lg tracking-tighter">JD</span>
             </div>
-            <div>
-              <span className="block text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-slate-900 leading-none group-hover:text-red-600 transition-colors">
+            <div className="min-w-0">
+              <span className="block text-base sm:text-xl lg:text-2xl font-black tracking-tight text-slate-900 leading-none group-hover:text-red-600 transition-colors truncate">
                 JD STORE
               </span>
-              <span className="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase mt-1">
+              <span className="block text-[8px] sm:text-[10px] font-bold tracking-wider sm:tracking-widest text-slate-400 uppercase mt-0.5 sm:mt-1 truncate">
                 TECNOLOGÍA & CÓMPUTO
               </span>
             </div>
@@ -90,15 +90,15 @@ export default function PublicHeader({
               setMegaMenuAbierto(!megaMenuAbierto)
               setMenuMarcasAbierto(false)
             }}
-            className={`flex items-center gap-2 font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-all active:scale-95 ${
+            className={`flex items-center gap-1.5 sm:gap-2 font-bold text-[11px] sm:text-sm px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all active:scale-95 flex-shrink-0 ${
               megaMenuAbierto
                 ? 'bg-slate-900 text-white shadow-lg'
                 : 'bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white shadow-md shadow-red-600/20'
             }`}
           >
-            <Menu size={17} />
+            <Menu size={15} className="sm:w-[17px] sm:h-[17px]" />
             <span>Categorías</span>
-            <ChevronDown size={14} className={`transition-transform duration-200 ${megaMenuAbierto ? 'rotate-180' : ''}`} />
+            <ChevronDown size={13} className={`transition-transform duration-200 ${megaMenuAbierto ? 'rotate-180' : ''}`} />
           </button>
         </div>
 
@@ -132,11 +132,11 @@ export default function PublicHeader({
         </div>
 
         {/* Derecha: Usuario + Carrito (Alineados sin desbordar) */}
-        <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           {usuario ? (
             <Link
               to={usuario.id_rol === 1 ? '/admin' : '/vendedor'}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-slate-800 transition-all"
+              className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-slate-800 transition-all"
             >
               <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center flex-shrink-0">
                 <User size={15} />
@@ -149,7 +149,8 @@ export default function PublicHeader({
           ) : (
             <Link
               to="/login"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 border border-transparent hover:border-slate-200 text-slate-700 transition-all"
+              className="flex items-center gap-2 p-1 sm:px-3 sm:py-2 rounded-xl hover:bg-slate-100 border border-transparent hover:border-slate-200 text-slate-700 transition-all"
+              title="Iniciar Sesión"
             >
               <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 flex-shrink-0">
                 <User size={16} />
@@ -163,10 +164,11 @@ export default function PublicHeader({
 
           <button
             onClick={() => setCarritoAbierto(true)}
-            className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all active:scale-95"
+            className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all active:scale-95"
+            title="Mi Carrito"
           >
             <div className="relative flex items-center justify-center">
-              <ShoppingCart size={18} />
+              <ShoppingCart size={17} />
               {totalUnidadesCarrito > 0 && (
                 <span className="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">
                   {totalUnidadesCarrito}
@@ -184,7 +186,7 @@ export default function PublicHeader({
       </div>
 
       {/* Buscador móvil */}
-      <div className="md:hidden px-4 pb-3">
+      <div className="md:hidden px-3 pb-2.5">
         <div className="relative">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -192,15 +194,15 @@ export default function PublicHeader({
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar laptops, monitores, impresoras..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-red-500"
+            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:border-red-500"
           />
         </div>
       </div>
 
       {/* Sub-barra de Navegación con Paleta JD Store (Slate-900 + Red-500) */}
-      <div className="bg-slate-900 text-slate-200 text-xs font-semibold border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-6">
+      <div className="bg-slate-900 text-slate-200 text-xs font-semibold border-t border-slate-800 w-full">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-4 sm:gap-6 flex-shrink-0">
             <button
               onClick={irAlInicio}
               className="flex items-center gap-2 text-white hover:text-red-400 font-bold whitespace-nowrap transition-colors"
@@ -273,9 +275,9 @@ export default function PublicHeader({
         </div>
       </div>
 
-      {/* Mega-Menú Desplegable de Categorías */}
+      {/* Mega-Menú Desplegable de Categorías (100% Responsivo con scroll en pantallas móviles) */}
       {megaMenuAbierto && (
-        <div className="absolute left-0 right-0 top-full bg-white border-b border-slate-200 shadow-2xl z-50 animate-in fade-in duration-150">
+        <div className="absolute left-0 right-0 top-full bg-white border-b border-slate-200 shadow-2xl z-50 max-h-[82vh] overflow-y-auto animate-in fade-in duration-150">
           <div className="max-w-7xl mx-auto grid grid-cols-12 min-h-[380px]">
             {/* Lista Izquierda de Categorías */}
             <div className="col-span-12 md:col-span-3 bg-slate-50 border-r border-slate-200/80 py-3">

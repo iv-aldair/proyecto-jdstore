@@ -119,7 +119,7 @@ export default function ServicesAndNewsSection({
               </div>
             </div>
 
-            <form onSubmit={handleConsultarServicio} className="flex gap-2">
+            <form onSubmit={handleConsultarServicio} className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
                 value={codigoServicio}
